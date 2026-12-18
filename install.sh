@@ -376,7 +376,10 @@ show_progress 3 $TOTAL_STEPS "$MSG_OPTIMIZE"
 if command -v swww >/dev/null 2>&1; then
     if ! pgrep -x swww-daemon >/dev/null 2>&1; then
         nohup swww-daemon >/dev/null 2>&1 &
-        sleep 0.5
+        for _ in $(seq 1 25); do
+            swww query >/dev/null 2>&1 && break
+            sleep 0.2
+        done
     fi
     if [[ -f "$wallpaper_PATH" ]]; then
         swww img "$wallpaper_PATH" || true
