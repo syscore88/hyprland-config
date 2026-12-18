@@ -182,7 +182,6 @@ wallpaper_PATH="$USER_PICTURES_DIR/wallpaper.jpg"
 LOGIN_WALLPAPER_PATH="/usr/share/backgrounds/login-wallpaper.png"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-# WALIDACJA UŻYTKOWNIKA
 if [[ "$EUID" -eq 0 ]]; then
     if [[ "$SCRIPT_LANG" == "pl" ]]; then
         echo -e "${ERR}[X] Nie uruchamiaj skryptu jako root. Uruchom jako zwykły użytkownik z sudo.${NC}" >&3
@@ -458,11 +457,29 @@ set_ini_key() {
     rm -f "$tmp_ini"
 }
 
+detect_sddm_locale() {
+    local raw_locale=""
+    if command -v localectl >/dev/null 2>&1; then
+        raw_locale="$(localectl status 2>/dev/null | sed -n 's/.*System Locale:.*LANG=\([^ ;]*\).*/\1/p' | head -n1)"
+    fi
+    if [[ -z "$raw_locale" ]]; then
+        raw_locale="${LC_TIME:-${LC_ALL:-${LANG:-}}}"
+    fi
+    if [[ -z "$raw_locale" && -f /etc/locale.conf ]]; then
+        raw_locale="$(sed -n 's/^LC_TIME=//p; s/^LANG=//p' /etc/locale.conf | head -n1 | tr -d '"' | tr -d "'")"
+    fi
+    raw_locale="${raw_locale%%.*}"
+    raw_locale="${raw_locale%%@*}"
+    [[ -z "$raw_locale" || "$raw_locale" == "C" || "$raw_locale" == "POSIX" ]] && raw_locale="en_US"
+    echo "$raw_locale"
+}
+
 if command -v sddm >/dev/null 2>&1; then
     SDDM_THEME_NAME="hypr"
     SDDM_THEME_DIR="/usr/share/sddm/themes/$SDDM_THEME_NAME"
     SDDM_THEME_TMP="$(mktemp -d)"
     LOGIN_WALLPAPER_OK=0
+    SDDM_LOCALE="$(detect_sddm_locale)"
 
     if [[ -f "$SCRIPT_DIR/login-wallpaper.png" ]]; then
         LOGIN_WALLPAPER_OK=1
@@ -513,6 +530,7 @@ clockSize=96
 dateSize=22
 radius=14
 panelWidth=380
+locale=$SDDM_LOCALE
 timeFormat=HH:mm
 dateFormat=dddd, d MMMM yyyy
 loginText=$(_pick_msg "Zaloguj" "Log in")
@@ -520,7 +538,6 @@ passwordText=$(_pick_msg "Hasło" "Password")
 failedText=$(_pick_msg "Logowanie nie powiodło się" "Login failed")
 shutdownText=$(_pick_msg "Wyłącz" "Shut down")
 rebootText=$(_pick_msg "Restart" "Reboot")
-sessionText=$(_pick_msg "Sesja" "Session")
 EOF
 
     cat > "$SDDM_THEME_TMP/Main.qml" <<'EOF'
@@ -537,10 +554,33 @@ Rectangle {
     readonly property string fontName: config.fontFamily
     readonly property int baseSize: Number(config.fontSize)
     readonly property int cornerRadius: Number(config.radius)
+    readonly property var dateLocale: {
+        var loc = String(config.locale || "").trim()
+        if (loc.length === 0)
+            return Qt.locale()
+        var parsed = Qt.locale(loc)
+        if (parsed.name === "C" && loc.toLowerCase().indexOf("c") !== 0) {
+            var langPart = loc.split("_")[0]
+            var fallback = Qt.locale(langPart)
+            return fallback.name === "C" ? Qt.locale() : fallback
+        }
+        return parsed
+    }
+
+    function formatLocalizedDate(dateObj) {
+        var fmt = String(config.dateFormat || "").trim()
+        if (fmt.length > 0) {
+            var formatted = dateObj.toLocaleDateString(root.dateLocale, fmt)
+            if (formatted && formatted.length > 0)
+                return formatted
+        }
+        return dateObj.toLocaleDateString(root.dateLocale, Locale.LongFormat)
+    }
 
     function doLogin() {
         errorLabel.visible = false
-        sddm.login(userBox.currentText, password.text, sessionBox.currentIndex)
+        var idx = sessionModel.lastIndex >= 0 ? sessionModel.lastIndex : 0
+        sddm.login(userBox.currentText, password.text, idx)
     }
 
     Image {
@@ -573,7 +613,7 @@ Rectangle {
 
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
-            text: Qt.formatTime(clockTimer.now, config.timeFormat)
+            text: clockTimer.now.toLocaleTimeString(root.dateLocale, config.timeFormat)
             color: config.textColor
             font.family: root.fontName
             font.pixelSize: Number(config.clockSize)
@@ -581,8 +621,9 @@ Rectangle {
         }
 
         Text {
+            id: dateText
             anchors.horizontalCenter: parent.horizontalCenter
-            text: Qt.formatDate(clockTimer.now, config.dateFormat)
+            text: root.formatLocalizedDate(clockTimer.now)
             color: config.mutedColor
             font.family: root.fontName
             font.pixelSize: Number(config.dateSize)
@@ -694,63 +735,6 @@ Rectangle {
                 font.family: root.fontName
                 font.pixelSize: root.baseSize - 1
                 horizontalAlignment: Text.AlignHCenter
-            }
-
-            ComboBox {
-                id: sessionBox
-                Layout.fillWidth: true
-                Layout.preferredHeight: 40
-                model: sessionModel
-                textRole: "name"
-                currentIndex: sessionModel.lastIndex
-                font.family: root.fontName
-                font.pixelSize: root.baseSize - 1
-
-                contentItem: Text {
-                    leftPadding: 14
-                    text: config.sessionText + ": " + sessionBox.displayText
-                    color: config.mutedColor
-                    font: sessionBox.font
-                    verticalAlignment: Text.AlignVCenter
-                    elide: Text.ElideRight
-                }
-                background: Rectangle {
-                    radius: root.cornerRadius - 4
-                    color: "transparent"
-                    border.color: config.mutedColor
-                    border.width: 1
-                }
-                delegate: ItemDelegate {
-                    width: sessionBox.width
-                    highlighted: sessionBox.highlightedIndex === index
-                    contentItem: Text {
-                        text: model.name
-                        color: config.textColor
-                        font: sessionBox.font
-                        verticalAlignment: Text.AlignVCenter
-                    }
-                    background: Rectangle {
-                        color: highlighted ? config.accentColor : config.fieldColor
-                        opacity: highlighted ? 0.35 : 1
-                    }
-                }
-                popup: Popup {
-                    y: sessionBox.height + 4
-                    width: sessionBox.width
-                    implicitHeight: contentItem.implicitHeight
-                    padding: 0
-                    contentItem: ListView {
-                        clip: true
-                        implicitHeight: contentHeight
-                        model: sessionBox.popup.visible ? sessionBox.delegateModel : null
-                    }
-                    background: Rectangle {
-                        radius: root.cornerRadius - 4
-                        color: config.fieldColor
-                        border.color: config.accentColor
-                        border.width: 1
-                    }
-                }
             }
 
             Button {
@@ -867,7 +851,6 @@ EOF
     set_ini_key "$SDDM_CONF" "Theme" "CursorSize" "24"
     [[ -n "$SDDM_CURSOR" ]] && set_ini_key "$SDDM_CONF" "Theme" "CursorTheme" "$SDDM_CURSOR"
     set_ini_key "$SDDM_CONF" "Users" "RememberLastUser" "true"
-    set_ini_key "$SDDM_CONF" "Users" "RememberLastSession" "true"
 
     HYPR_SESSION_FILE=""
     for candidate in /usr/share/wayland-sessions/hyprland.desktop /usr/share/wayland-sessions/hyprland-uwsm.desktop; do
@@ -910,7 +893,7 @@ if [[ "$DISTRO_ID" == "void" ]]; then
             sudo rm -f "/var/service/$svc" || true
         fi
     done
-    for svc in dbus elogind NetworkManager sddm; do
+    for svc in dbus elogind NetworkManager bluetoothd sddm; do
         if [[ -d "/etc/sv/$svc" && ! -e "/var/service/$svc" ]]; then
             sudo ln -s "/etc/sv/$svc" "/var/service/$svc" || true
         fi
