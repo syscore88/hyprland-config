@@ -286,33 +286,33 @@ case "$DISTRO_ID" in
         wait_for_pkg_lock
         sudo pacman -Syu --noconfirm || true
         PKG_INSTALL_CMD=(sudo pacman -S --noconfirm --needed)
-        HYPR_PKGS=(hyprland waybar wofi mako kitty dolphin xdg-desktop-portal-hyprland hyprpolkitagent xorg-xwayland wl-clipboard ttf-jetbrains-mono-nerd ttf-dejavu swww hyprlock hypridle grim slurp pavucontrol brightnessctl swayosd ufw bluedevil kio-admin kate dolphin-plugins spectacle gwenview okular ark resources kcalc bluez bluez-utils blueman gtk4-layer-shell cliphist qt6ct breeze plasma-integration sddm qt6-declarative xorg-server)
+        HYPR_PKGS=(hyprland waybar wofi mako kitty dolphin xdg-desktop-portal-hyprland hyprpolkitagent xorg-xwayland wl-clipboard ttf-jetbrains-mono-nerd ttf-dejavu hyprlock hypridle grim slurp pavucontrol brightnessctl swayosd ufw bluedevil kio-admin kate dolphin-plugins spectacle gwenview okular ark resources kcalc bluez bluez-utils blueman gtk4-layer-shell cliphist qt6ct breeze plasma-integration sddm qt6-declarative xorg-server)
         ;;
     void)
         wait_for_pkg_lock
         sudo xbps-install -Suy xbps || true
         sudo xbps-install -Suy || true
         PKG_INSTALL_CMD=(sudo xbps-install -y)
-        HYPR_PKGS=(dbus elogind polkit NetworkManager hyprland waybar wofi mako kitty dolphin xdg-desktop-portal-hyprland hyprpolkitagent xorg-server-xwayland wl-clipboard nerd-fonts-ttf dejavu-fonts-ttf swww hyprlock hypridle grim slurp pavucontrol brightnessctl swayosd ufw bluedevil kio-admin kate dolphin-plugins spectacle gwenview okular ark resources kcalc bluez blueman gtk4-layer-shell cliphist qt6ct breeze plasma-integration sddm qt6-declarative xorg-minimal)
+        HYPR_PKGS=(dbus elogind polkit NetworkManager hyprland waybar wofi mako kitty dolphin xdg-desktop-portal-hyprland hyprpolkitagent xorg-server-xwayland wl-clipboard nerd-fonts-ttf dejavu-fonts-ttf hyprlock hypridle grim slurp pavucontrol brightnessctl swayosd ufw bluedevil kio-admin kate dolphin-plugins spectacle gwenview okular ark resources kcalc bluez blueman gtk4-layer-shell cliphist qt6ct breeze plasma-integration sddm qt6-declarative xorg-minimal)
         ;;
     debian)
         wait_for_pkg_lock
         sudo apt-get update -yq >/dev/null 2>&1 || true
         sudo apt-get upgrade -yq >/dev/null 2>&1 || true
         PKG_INSTALL_CMD=(sudo apt-get install -yq)
-        HYPR_PKGS=(hyprland waybar wofi mako-notifier kitty dolphin xdg-desktop-portal-hyprland hyprpolkitagent xwayland wl-clipboard fonts-dejavu fonts-nerd-symbols fonts-font-awesome swww hyprlock hypridle grim slurp pavucontrol brightnessctl swayosd ufw bluedevil kio-admin kate dolphin-plugins kde-spectacle gwenview okular ark resources kcalc bluez blueman libgtk4-layer-shell0 cliphist qt6ct breeze plasma-integration sddm qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-layouts qml6-module-qtquick-window qml6-module-qtquick-templates xserver-xorg)
+        HYPR_PKGS=(hyprland waybar wofi mako-notifier kitty dolphin xdg-desktop-portal-hyprland hyprpolkitagent xwayland wl-clipboard fonts-dejavu fonts-nerd-symbols fonts-font-awesome hyprlock hypridle grim slurp pavucontrol brightnessctl swayosd ufw bluedevil kio-admin kate dolphin-plugins kde-spectacle gwenview okular ark resources kcalc bluez blueman libgtk4-layer-shell0 cliphist qt6ct breeze plasma-integration sddm qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-layouts qml6-module-qtquick-window qml6-module-qtquick-templates xserver-xorg)
         ;;
     opensuse)
         wait_for_pkg_lock
         sudo zypper -nq refresh || true
         PKG_INSTALL_CMD=(sudo zypper -nq install -y)
-        HYPR_PKGS=(hyprland waybar wofi mako kitty dolphin xdg-desktop-portal-hyprland hyprpolkitagent xwayland wl-clipboard dejavu-fonts symbols-only-nerd-fonts swww hyprlock hypridle grim slurp pavucontrol brightnessctl swayosd ufw bluedevil6 kio-admin6 kate dolphin-plugins spectacle gwenview okular ark resources kcalc bluez blueman gtk4-layer-shell cliphist qt6ct breeze6 plasma6-integration-plugin sddm sddm-qt6 qt6-declarative-imports xorg-x11-server)
+        HYPR_PKGS=(hyprland waybar wofi mako kitty dolphin xdg-desktop-portal-hyprland hyprpolkitagent xwayland wl-clipboard dejavu-fonts symbols-only-nerd-fonts hyprlock hypridle grim slurp pavucontrol brightnessctl swayosd ufw bluedevil6 kio-admin6 kate dolphin-plugins spectacle gwenview okular ark resources kcalc bluez blueman gtk4-layer-shell cliphist qt6ct breeze6 plasma6-integration-plugin sddm sddm-qt6 qt6-declarative-imports xorg-x11-server)
         ;;
     fedora)
         wait_for_pkg_lock
         sudo dnf upgrade -yq --refresh || true
         PKG_INSTALL_CMD=(sudo dnf install -yq)
-        HYPR_PKGS=(hyprland waybar wofi mako kitty dolphin xdg-desktop-portal-hyprland hyprpolkitagent xorg-x11-server-Xwayland wl-clipboard dejavu-sans-fonts fontawesome-fonts-all swww hyprlock hypridle grim slurp pavucontrol brightnessctl swayosd ufw bluedevil kio-admin kate dolphin-plugins spectacle gwenview okular ark resources kcalc bluez blueman gtk4-layer-shell cliphist qt6ct plasma-breeze plasma-integration sddm qt6-qtdeclarative xorg-x11-server-Xorg)
+        HYPR_PKGS=(hyprland waybar wofi mako kitty dolphin xdg-desktop-portal-hyprland hyprpolkitagent xorg-x11-server-Xwayland wl-clipboard dejavu-sans-fonts fontawesome-fonts-all hyprlock hypridle grim slurp pavucontrol brightnessctl swayosd ufw bluedevil kio-admin kate dolphin-plugins spectacle gwenview okular ark resources kcalc bluez blueman gtk4-layer-shell cliphist qt6ct plasma-breeze plasma-integration sddm qt6-qtdeclarative xorg-x11-server-Xorg)
         ;;
     *)
         PKG_INSTALL_CMD=()
@@ -329,6 +329,14 @@ if [[ ${#HYPR_PKGS[@]} -gt 0 ]]; then
         pkg_installed "$pkg" && continue
         "${PKG_INSTALL_CMD[@]}" "$pkg" || FAILED_PACKAGES+=("$pkg")
     done
+    if ! command -v awww >/dev/null 2>&1 && ! command -v swww >/dev/null 2>&1; then
+        for pkg in awww swww; do
+            "${PKG_INSTALL_CMD[@]}" "$pkg" && break
+        done
+        if ! command -v awww >/dev/null 2>&1 && ! command -v swww >/dev/null 2>&1; then
+            FAILED_PACKAGES+=(awww)
+        fi
+    fi
 fi
 
 show_progress 1 $TOTAL_STEPS "$MSG_INSTALL"
@@ -354,6 +362,10 @@ safe_copy_dir() {
 safe_copy_dir "$SCRIPT_DIR/.config" "$HOME/.config"
 safe_copy_dir "$SCRIPT_DIR/.local" "$HOME/.local"
 
+if [[ -f "$SCRIPT_DIR/hyprland.lua" && ! -f "$SCRIPT_DIR/.config/hypr/hyprland.lua" ]]; then
+    cp -af "$SCRIPT_DIR/hyprland.lua" "$HOME/.config/hypr/hyprland.lua"
+fi
+
 if [[ -f "$SCRIPT_DIR/wallpaper.jpg" ]]; then
     mkdir -p "$(dirname "$wallpaper_PATH")" 2>/dev/null || true
     cp -af "$SCRIPT_DIR/wallpaper.jpg" "$wallpaper_PATH" 2>/dev/null || true
@@ -373,16 +385,23 @@ show_progress 3 $TOTAL_STEPS "$MSG_OPTIMIZE"
 # ==========================================
 # 4. USTAWIENIE TAPETY PULPITOWEJ I IKON
 # ==========================================
-if command -v swww >/dev/null 2>&1; then
-    if ! pgrep -x swww-daemon >/dev/null 2>&1; then
-        nohup swww-daemon >/dev/null 2>&1 &
+WALL_BIN=""
+if command -v awww >/dev/null 2>&1; then
+    WALL_BIN="awww"
+elif command -v swww >/dev/null 2>&1; then
+    WALL_BIN="swww"
+fi
+
+if [[ -n "$WALL_BIN" ]]; then
+    if ! pgrep -x "${WALL_BIN}-daemon" >/dev/null 2>&1; then
+        nohup "${WALL_BIN}-daemon" >/dev/null 2>&1 &
         for _ in $(seq 1 25); do
-            swww query >/dev/null 2>&1 && break
+            "$WALL_BIN" query >/dev/null 2>&1 && break
             sleep 0.2
         done
     fi
     if [[ -f "$wallpaper_PATH" ]]; then
-        swww img "$wallpaper_PATH" || true
+        "$WALL_BIN" img "$wallpaper_PATH" || true
     fi
 fi
 
