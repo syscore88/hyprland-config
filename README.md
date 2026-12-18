@@ -115,6 +115,7 @@ chmod +x nix.sh
 ```bash
 ./nix.sh
 ```
+<img width="1280" height="800" alt="Screenshot_archlinux_2026-12-19_00:01:40" src="https://github.com/user-attachments/assets/f716fee3-8e7e-4bc4-8e1d-45fb709ecbb3" />
 
 ---
 
