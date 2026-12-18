@@ -225,9 +225,6 @@ hl.config({
         force_default_wallpaper = -1,    -- Set to 0 or 1 to disable the anime mascot wallpapers
         disable_hyprland_logo   = false, -- If true disables the random hyprland logo / anime girl background. :(
     },
-    cursor = {
-        default_size = 24,
-    },
 })
 
 
@@ -261,12 +258,12 @@ hl.config({
 
         sensitivity  = 0, -- -1.0 - 1.0, 0 means no modification.
         accel_profile = "adaptive",
+        left_handed   = false,
 
         touchpad = {
             natural_scroll          = false,
             clickfinger_behavior    = false,
             middle_button_emulation = false,
-            left_handed             = false,
             disable_while_typing    = true,
             scroll_factor           = 1.0,
         },
