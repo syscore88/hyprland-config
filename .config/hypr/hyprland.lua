@@ -39,6 +39,7 @@ hl.on("hyprland.start", function()
 hl.exec_cmd("waybar")
 hl.exec_cmd("mako")
 hl.exec_cmd("swww-daemon")
+hl.exec_cmd("sh -c 'for i in $(seq 1 20); do swww query >/dev/null 2>&1 && break; sleep 0.2; done; [ -f \"$HOME/.config/hypr/wallpaper.jpg\" ] && swww img \"$HOME/.config/hypr/wallpaper.jpg\" --transition-type none'")
 hl.exec_cmd("hyprpolkitagent")
 hl.exec_cmd("swayosd-server")
 hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'")
@@ -222,8 +223,8 @@ hl.config({
 
 hl.config({
     misc = {
-        force_default_wallpaper = -1,    -- Set to 0 or 1 to disable the anime mascot wallpapers
-        disable_hyprland_logo   = false, -- If true disables the random hyprland logo / anime girl background. :(
+        force_default_wallpaper = 0,    -- Set to 0 or 1 to disable the anime mascot wallpapers
+        disable_hyprland_logo   = true, -- If true disables the random hyprland logo / anime girl background. :(
     },
 })
 
