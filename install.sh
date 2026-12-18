@@ -377,9 +377,8 @@ show_progress 3 $TOTAL_STEPS "$MSG_OPTIMIZE"
 # ==========================================
 # 4. USTAWIENIE TAPETY PULPITOWEJ I IKON
 # ==========================================
-if [[ -f "$wallpaper_PATH" ]]; then
-    mkdir -p "$HOME/.config/hypr"
-    cat > "$HOME/.config/hypr/hyprpaper.conf" <<EOF
+mkdir -p "$HOME/.config/hypr"
+cat > "$HOME/.config/hypr/hyprpaper.conf" <<EOF
 splash = false
 
 wallpaper {
@@ -388,10 +387,9 @@ wallpaper {
     fit_mode = cover
 }
 EOF
-    if pgrep -x hyprpaper >/dev/null 2>&1; then
-        pkill -x hyprpaper || true
-        nohup hyprpaper >/dev/null 2>&1 &
-    fi
+if pgrep -x hyprpaper >/dev/null 2>&1; then
+    pkill -x hyprpaper || true
+    nohup hyprpaper >/dev/null 2>&1 &
 fi
 
 mkdir -p ~/.config/gtk-3.0 ~/.config/gtk-4.0
