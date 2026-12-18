@@ -38,7 +38,7 @@ local menu        = "wofi --show drun"
 hl.on("hyprland.start", function()
 hl.exec_cmd("waybar")
 hl.exec_cmd("mako")
-hl.exec_cmd("hyprpaper")
+hl.exec_cmd("swww-daemon")
 hl.exec_cmd("hyprpolkitagent")
 hl.exec_cmd("swayosd-server")
 hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'")
