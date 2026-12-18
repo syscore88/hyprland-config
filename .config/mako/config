@@ -1,0 +1,12 @@
+background-color = #1e1e2ecc
+text-color = #cdd6f4
+border-color = #89b4fa
+max-width = 500
+width = 300
+height = 100
+margin = 1000 50 50 50
+corner-radius = 10
+font = JetBrainsMono Nerd Font 11
+icons-enabled = yes
+icon-size = 32
+format = "<b>%s</b>\n%b"

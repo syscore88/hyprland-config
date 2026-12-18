@@ -1,0 +1,152 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 30,
+    "spacing": 2,
+    "margin-top": 2,
+    "margin-bottom": 0,
+    "margin-left": 2,
+    "margin-right": 2,
+    "modules-left": [
+        "hyprland/workspaces"
+    ],
+    "modules-center": [
+        "clock",
+        "custom/weather"
+    ],
+    "modules-right": [
+        "custom/clipboard",
+        "backlight",
+        "pulseaudio",
+        "bluetooth",
+        "network",
+        "battery",
+        "custom/power",
+        "tray"
+    ],
+    "hyprland/workspaces": {
+        "disable-scroll": false,
+        "all-workspaces": true,
+        "format": "{name}",
+        "persistent-workspaces": {
+            "*": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        "on-click": "activate",
+        "format-icons": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4",
+            "5": "5"
+        }
+    },
+    "hyprland/window": {
+        "max-length": 50,
+        "separate-outputs": false
+    },
+    "clock": {
+        "timezone": "Europe/Warsaw",
+        "format": "{:%d.%m.%Y %H:%M:%S}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt>{calendar}</tt>",
+        "on-click": "wofi --show drun",
+        "on-click-right": "zenity --calendar",
+        "interval": 1
+    },
+    "custom/weather": {
+        "format": "{}",
+        "return-type": "json",
+        "interval": 1800,
+        "exec": "bash ~/.config/waybar/scripts/weather.sh",
+        "on-click": "kitty --title 'Pogoda' -e bash -c \"curl -s 'https://wttr.in/?lang=pl'; echo; read -p 'Wciśnij Enter, aby zamknąć...'\""
+    },
+    "network": {
+        "format-wifi": " {essid} ({signalStrength}%) ↓{bandwidthDownBytes}B/s ↑{bandwidthUpBytes}B/s",
+        "format-ethernet": " {ifname} ↓{bandwidthDownBytes}B/s ↑{bandwidthUpBytes}B/s",
+        "format-linked": "No connection",
+        "format-disconnected": "睊 brak sieci",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)\nIP: {ipaddr}/{cidr}\nBrama: {gwaddr}\n↓{bandwidthDownBytes}B/s ↑{bandwidthUpBytes}B/s",
+        "tooltip-format-ethernet": "{ifname}\nIP: {ipaddr}/{cidr}\nBrama: {gwaddr}\n↓{bandwidthDownBytes}B/s ↑{bandwidthUpBytes}B/s",
+        "format-icons": {
+            "ethernet": "",
+            "wifi": "",
+            "wifi-connected": "",
+            "disconnected": "睊",
+            "unknown": "睊"
+        },
+        "on-click": "kitty -e nmtui",
+        "on-click-right": "nm-connection-editor"
+    },
+    "backlight": {
+        "format": "{icon} {percent}%",
+        "format-icons": [
+            "󰃞",
+            "󰃟",
+            "󰃠"
+        ],
+        "on-scroll-up": "swayosd-client --brightness raise",
+        "on-scroll-down": "swayosd-client --brightness lower",
+        "on-click": "kitty -e bash -c 'brightnessctl && read -n1'",
+        "tooltip-format": "Jasność: {percent}%"
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "󰝟 wyciszony",
+        "format-icons": {
+            "default": [
+                "󰕿",
+                "󰖀",
+                "󰕾"
+            ]
+        },
+        "on-scroll-up": "swayosd-client --output-volume raise",
+        "on-scroll-down": "swayosd-client --output-volume lower",
+        "on-click": "pavucontrol",
+        "on-click-right": "swayosd-client --output-volume mute-toggle"
+    },
+    "bluetooth": {
+        "format": "󰂯",
+        "format-disabled": "󰂲",
+        "format-connected": "󰂱 {num_connections}",
+        "tooltip-format": "Bluetooth: {controller_alias}\nStatus: {status}",
+        "tooltip-format-connected": "Bluetooth: {controller_alias}\nPołączono: {device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias} ({device_address})",
+        "on-click": "blueman-manager",
+        "on-click-right": "rfkill toggle bluetooth",
+        "tooltip-format-disabled": "Bluetooth: wyłączony"
+    },
+    "custom/clipboard": {
+        "format": "󰅌",
+        "tooltip-format": "Historia schowka\nPPM: wyczyść",
+        "on-click": "cliphist list | wofi --dmenu | cliphist decode | wl-copy",
+        "on-click-right": "cliphist wipe"
+    },
+    "battery": {
+        "format": "{capacity}% {icon}",
+        "format-icons": [
+            "",
+            "",
+            "",
+            "",
+            ""
+        ],
+        "format-charging": "Charging {capacity}% {icon}",
+        "format-low": "{capacity}% {icon}",
+        "format-alert": "Low {capacity}% {icon}",
+        "on-click": "gnome-power-statistics || true"
+    },
+    "custom/power": {
+        "format": "⏻",
+        "tooltip-format": "Systemowe akcje",
+        "on-click": "bash ~/.config/waybar/scripts/power-menu.sh"
+    },
+    "tray": {
+        "icon-size": 16,
+        "spacing": 6
+    }
+}

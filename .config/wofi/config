@@ -1,0 +1,8 @@
+width=400
+height=300
+location=center
+show=drun
+allow_images=true
+insensitive=true
+cache=false
+show_cursor=true

@@ -1,0 +1,49 @@
+window {
+    margin: 0;
+    background-color: rgba(30, 30, 46, 0.55);
+    border: 1px solid rgba(137, 180, 250, 0.6);
+    border-radius: 14px;
+    font-family: "DejaVu Sans";
+    font-size: 15px;
+}
+
+#outer {
+    margin: 8px;
+}
+
+#input {
+    margin: 8px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 10px;
+    color: #cdd6f4;
+    background-color: rgba(49, 50, 68, 0.7);
+}
+
+#inner-box {
+    margin: 4px;
+    background-color: transparent;
+}
+
+#scroll {
+    margin: 0;
+}
+
+#entry {
+    padding: 8px 12px;
+    border-radius: 10px;
+    color: #cdd6f4;
+}
+
+#entry:selected {
+    background-color: rgba(137, 180, 250, 0.35);
+    outline: none;
+}
+
+#text {
+    color: #cdd6f4;
+}
+
+#text:selected {
+    color: #cdd6f4;
+}

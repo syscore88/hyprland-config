@@ -1,0 +1,38 @@
+MenuBar=Disabled
+
+[Confirmations]
+ConfirmEmptyTrash=false
+
+[DetailsMode]
+HighlightEntireRow=false
+LeftPadding=0
+RightPadding=0
+
+[General]
+DynamicView=true
+ShowStatusBar=FullWidth
+ShowZoomSlider=true
+SortingChoice=CaseInsensitiveSorting
+Version=202
+ViewPropsTimestamp=2026,4,3,12,25,29.814
+
+[IconsMode]
+HighlightEntireRow=false
+LeftPadding=0
+RightPadding=0
+VisibleRoles=size,modificationtime
+
+[KFileDialog Settings]
+Places Icons Auto-resize=false
+Places Icons Static Size=22
+
+[MainWindow]
+MenuBar=Disabled
+
+[Notification Messages]
+ConfirmHide=false
+ConfirmRenameFileType=false
+warnAboutRisksBeforeActingAsAdmin=false
+
+[PreviewSettings]
+Plugins=glycin-image-rs,appimagethumbnail,opendocumentthumbnail,kraorathumbnail,ebookthumbnail,directorythumbnail,comicbookthumbnail,mltpreview,glycin-heif,glycin-jxl,glycin-svg,imagethumbnail,exrthumbnail,jpegthumbnail,windowsimagethumbnail,svgthumbnail,fontthumbnail,djvuthumbnail,audiothumbnail,cursorthumbnail,windowsexethumbnail,exe-thumbnailer
