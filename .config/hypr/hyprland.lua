@@ -44,6 +44,7 @@ hl.exec_cmd("swayosd-server")
 hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'")
 hl.exec_cmd("gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'")
 hl.exec_cmd("blueman-applet")
+hl.exec_cmd("hypridle")
 hl.exec_cmd("wl-paste --type text --watch cliphist store &")
 hl.exec_cmd("wl-paste --type image --watch cliphist store &")
 end)
@@ -101,13 +102,13 @@ hl.env("QT_STYLE_OVERRIDE", "")
 hl.config({
     general = {
         gaps_in  = 5,
-        gaps_out = 20,
+        gaps_out = 10,
 
-        border_size = 2,
+        border_size = 1,
 
         col = {
-            active_border   = { colors = {"rgba(33ccffee)", "rgba(00ff99ee)"}, angle = 45 },
-            inactive_border = "rgba(595959aa)",
+            active_border   = "rgba(bb9af7aa)",
+            inactive_border = "rgba(32344f99)",
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -131,12 +132,12 @@ hl.config({
             enabled      = true,
             range        = 4,
             render_power = 3,
-            color        = 0xee1a1a1a,
+            color        = 0xee000000,
         },
 
         blur = {
             enabled   = true,
-            size      = 3,
+            size      = 6,
             passes    = 1,
             vibrancy  = 0.1696,
         },
@@ -153,24 +154,25 @@ hl.curve("easeInOutCubic", { type = "bezier", points = { {0.65, 0.05}, {0.36, 1}
 hl.curve("linear",         { type = "bezier", points = { {0, 0},       {1, 1}       } })
 hl.curve("almostLinear",   { type = "bezier", points = { {0.5, 0.5},   {0.75, 1}    } })
 hl.curve("quick",          { type = "bezier", points = { {0.15, 0},    {0.1, 1}     } })
+hl.curve("myBezier",       { type = "bezier", points = { {0.05, 0.9},  {0.1, 1.05}  } })
 
 -- Default springs
 hl.curve("easy",           { type = "spring", mass = 1, stiffness = 238.1191, damping = 24.21279333 })
 
 hl.animation({ leaf = "global",        enabled = true,  speed = 10,   bezier = "default" })
-hl.animation({ leaf = "border",        enabled = true,  speed = 5.39, bezier = "easeOutQuint" })
-hl.animation({ leaf = "windows",       enabled = true,  speed = 4.79, spring = "easy" })
+hl.animation({ leaf = "border",        enabled = true,  speed = 10,   bezier = "default" })
+hl.animation({ leaf = "windows",       enabled = true,  speed = 7,    bezier = "myBezier" })
 hl.animation({ leaf = "windowsIn",     enabled = true,  speed = 4.1,  spring = "easy",         style = "popin 87%" })
-hl.animation({ leaf = "windowsOut",    enabled = true,  speed = 1.49, bezier = "linear",       style = "popin 87%" })
+hl.animation({ leaf = "windowsOut",    enabled = true,  speed = 7,    bezier = "default",      style = "popin 80%" })
 hl.animation({ leaf = "fadeIn",        enabled = true,  speed = 1.73, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeOut",       enabled = true,  speed = 1.46, bezier = "almostLinear" })
-hl.animation({ leaf = "fade",          enabled = true,  speed = 3.03, bezier = "quick" })
+hl.animation({ leaf = "fade",          enabled = true,  speed = 7,    bezier = "default" })
 hl.animation({ leaf = "layers",        enabled = true,  speed = 3.81, bezier = "easeOutQuint" })
 hl.animation({ leaf = "layersIn",      enabled = true,  speed = 4,    bezier = "easeOutQuint", style = "fade" })
 hl.animation({ leaf = "layersOut",     enabled = true,  speed = 1.5,  bezier = "linear",       style = "fade" })
 hl.animation({ leaf = "fadeLayersIn",  enabled = true,  speed = 1.79, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeLayersOut", enabled = true,  speed = 1.39, bezier = "almostLinear" })
-hl.animation({ leaf = "workspaces",    enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
+hl.animation({ leaf = "workspaces",    enabled = true,  speed = 6,    bezier = "default" })
 hl.animation({ leaf = "workspacesIn",  enabled = true,  speed = 1.21, bezier = "almostLinear", style = "fade" })
 hl.animation({ leaf = "workspacesOut", enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
 hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "quick" })
@@ -178,20 +180,20 @@ hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "
 -- Ref https://wiki.hypr.land/configuring/core/rules/workspace-rules/
 -- "Smart gaps" / "No gaps when only"
 -- uncomment all if you wish to use that.
--- hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
--- hl.workspace_rule({ workspace = "f[1]",   gaps_out = 0, gaps_in = 0 })
--- hl.window_rule({
---     name  = "no-gaps-wtv1",
---     match = { float = false, workspace = "w[tv1]" },
---     border_size = 0,
---     rounding    = 0,
--- })
--- hl.window_rule({
---     name  = "no-gaps-f1",
---     match = { float = false, workspace = "f[1]" },
---     border_size = 0,
---     rounding    = 0,
--- })
+hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
+hl.workspace_rule({ workspace = "f[1]",   gaps_out = 0, gaps_in = 0 })
+hl.window_rule({
+    name  = "no-gaps-wtv1",
+    match = { float = false, workspace = "w[tv1]" },
+    border_size = 0,
+    rounding    = 0,
+})
+hl.window_rule({
+    name  = "no-gaps-f1",
+    match = { float = false, workspace = "f[1]" },
+    border_size = 0,
+    rounding    = 0,
+})
 
 -- See https://wiki.hypr.land/configuring/layouts/dwindle-layout/ for more
 hl.config({
@@ -223,6 +225,9 @@ hl.config({
         force_default_wallpaper = -1,    -- Set to 0 or 1 to disable the anime mascot wallpapers
         disable_hyprland_logo   = false, -- If true disables the random hyprland logo / anime girl background. :(
     },
+    cursor = {
+        default_size = 24,
+    },
 })
 
 
@@ -245,16 +250,25 @@ hl.config({
     input = {
         kb_layout  = "pl",
         kb_variant = "",
-        kb_model   = "",
-        kb_options = "",
-        kb_rules   = "",
+        kb_model   = "pc105",
+        kb_options = "caps:escape",
+        kb_rules   = "evdev",
+
+        repeat_delay = 250,
+        repeat_rate  = 25,
 
         follow_mouse = 1,
 
-        sensitivity = 0, -- -1.0 - 1.0, 0 means no modification.
+        sensitivity  = 0, -- -1.0 - 1.0, 0 means no modification.
+        accel_profile = "adaptive",
 
         touchpad = {
-            natural_scroll = false,
+            natural_scroll          = false,
+            clickfinger_behavior    = false,
+            middle_button_emulation = false,
+            left_handed             = false,
+            disable_while_typing    = true,
+            scroll_factor           = 1.0,
         },
     },
 })
@@ -289,12 +303,28 @@ hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(fileManager))
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("~/.config/hypr/scripts/launch-menu.sh"))
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("makoctl dismiss --all"))
+hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("hyprlock"))
+hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd("hyprctl dispatch 'hl.dsp.exit()'"))
+hl.bind(mainMod .. " + Print",         hl.dsp.exec_cmd('grim -g "$(slurp)" ~/Screenshot-$(date +%Y%m%d-%H%M%S).png'))
+hl.bind(mainMod .. " + SHIFT + Print", hl.dsp.exec_cmd('grim ~/Screenshot-$(date +%Y%m%d-%H%M%S).png'))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
+
+hl.bind(mainMod .. " + SHIFT + left",  hl.dsp.window.move({ direction = "left" }))
+hl.bind(mainMod .. " + SHIFT + right", hl.dsp.window.move({ direction = "right" }))
+hl.bind(mainMod .. " + SHIFT + up",    hl.dsp.window.move({ direction = "up" }))
+hl.bind(mainMod .. " + SHIFT + down",  hl.dsp.window.move({ direction = "down" }))
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
@@ -315,6 +345,18 @@ hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+
+hl.bind(mainMod .. " + comma",  hl.dsp.exec_cmd("swayosd-client --brightness lower"))
+hl.bind(mainMod .. " + period", hl.dsp.exec_cmd("swayosd-client --brightness raise"))
+hl.bind(mainMod .. " + F1", hl.dsp.exec_cmd("pavucontrol -t 1"))
+hl.bind(mainMod .. " + F2", hl.dsp.exec_cmd("pavucontrol -t 3"))
+hl.bind(mainMod .. " + F3", hl.dsp.exec_cmd("pavucontrol -t 2"))
+hl.bind(mainMod .. " + F4", hl.dsp.exec_cmd("pavucontrol -t 0"))
+hl.bind(mainMod .. " + F5", hl.dsp.exec_cmd("swayosd-client --brightness lower"))
+hl.bind(mainMod .. " + F6", hl.dsp.exec_cmd("swayosd-client --brightness raise"))
+hl.bind(mainMod .. " + minus",     hl.dsp.exec_cmd("swayosd-client --output-volume lower"))
+hl.bind(mainMod .. " + equal",     hl.dsp.exec_cmd("swayosd-client --output-volume raise"))
+hl.bind(mainMod .. " + backslash", hl.dsp.exec_cmd("swayosd-client --output-volume mute-toggle"))
 
 -- Laptop multimedia keys for volume and LCD brightness
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("swayosd-client --output-volume raise"), { locked = true, repeating = true })
@@ -360,6 +402,22 @@ hl.window_rule({
         pin        = false,
     },
 
+    no_focus = true,
+})
+
+hl.window_rule({
+    name  = "float-scratchpad",
+    match = { class = "^scratchpad$" },
+
+    float    = true,
+    no_focus = true,
+})
+
+hl.window_rule({
+    name  = "float-pogoda",
+    match = { title = "^Pogoda$" },
+
+    float    = true,
     no_focus = true,
 })
 
