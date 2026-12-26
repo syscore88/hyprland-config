@@ -329,11 +329,9 @@ if [[ ${#HYPR_PKGS[@]} -gt 0 ]]; then
         pkg_installed "$pkg" && continue
         "${PKG_INSTALL_CMD[@]}" "$pkg" || FAILED_PACKAGES+=("$pkg")
     done
-    if ! command -v awww >/dev/null 2>&1 && ! command -v swww >/dev/null 2>&1; then
-        for pkg in awww swww; do
-            "${PKG_INSTALL_CMD[@]}" "$pkg" && break
-        done
-        if ! command -v awww >/dev/null 2>&1 && ! command -v swww >/dev/null 2>&1; then
+    if ! command -v awww >/dev/null 2>&1; then
+        "${PKG_INSTALL_CMD[@]}" awww || true
+        if ! command -v awww >/dev/null 2>&1; then
             FAILED_PACKAGES+=(awww)
         fi
     fi
@@ -388,8 +386,6 @@ show_progress 3 $TOTAL_STEPS "$MSG_OPTIMIZE"
 WALL_BIN=""
 if command -v awww >/dev/null 2>&1; then
     WALL_BIN="awww"
-elif command -v swww >/dev/null 2>&1; then
-    WALL_BIN="swww"
 fi
 
 if [[ -n "$WALL_BIN" ]]; then
